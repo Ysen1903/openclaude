@@ -5,6 +5,7 @@ import { getManagedFilePath } from 'src/utils/settings/managedPath.js'
 import type { AgentMemoryScope } from '../../tools/AgentTool/agentMemory.js'
 import {
   type AgentDefinition,
+  clearAgentDefinitionsCache,
   isBuiltInAgent,
   isPluginAgent,
 } from '../../tools/AgentTool/loadAgentsDir.js'
@@ -200,6 +201,9 @@ export async function saveAgentToFile(
     }
     throw e
   }
+
+  // Clear agent definitions cache so newly created agent is picked up immediately
+  clearAgentDefinitionsCache()
 }
 
 /**
@@ -233,6 +237,9 @@ export async function updateAgentFile(
   )
 
   await writeFileAndFlush(filePath, content)
+
+  // Clear agent definitions cache so updated agent is picked up immediately
+  clearAgentDefinitionsCache()
 }
 
 /**
@@ -255,6 +262,9 @@ export async function deleteAgentFromFile(
       throw e
     }
   }
+
+  // Clear agent definitions cache so deleted agent is removed immediately
+  clearAgentDefinitionsCache()
 }
 
 async function writeFileAndFlush(
